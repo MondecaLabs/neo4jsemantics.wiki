@@ -1,6 +1,6 @@
 # Mapping Rules - Schema for PG Cypher
 ## Rule 1: 
-### Subjects of triples are mapped to nodes  in Neo4j. A node in Neo4j representing an RDF resource will be labeled :Resource and have a property uri with the resource’s URI.
+### Subjects of triples are mapped to nodes  in [Neo4J](https://neo4j.com/) or any . A node in [Neo4J/PG](https://neo4j.com/developer/graph-database/) representing an RDF resource will be labeled :Resource and have a property uri with the resource’s URI.
 `(S,P,O) => (:Resource {value:S,kind:uri})...`
 
 `dbr:Mondeca	rdf:type	dbo:Agent ,`
@@ -27,6 +27,7 @@ This rule is generic enough to handle multi valued properties, datatypes of lite
 				`"Mondeca"@en.`
 
 `(:Resource {value:'dbr:Mondeca',kind:'uri'})-[:'rdfs:label'`]->(:Resource {value:'Mondeca',kind:'literal',lang:'fr'}  )`
+
 `(:Resource {value:'dbr:Mondeca',kind:'uri'})-[:'rdfs:label']->(:Resource {value:'Mondeca',kind:'literal',lang:'en'}  )`
 
 ### Example2: Representing data types of literals
@@ -34,15 +35,18 @@ This rule is generic enough to handle multi valued properties, datatypes of lite
 `dbr:Mondeca	dbo:numberOfEmployees	"21"^^xsd:nonNegativeInteger; dbo:foundingYear	"2000"^^xsd:gYear` 
 
 `(:Resource {value:'dbr:Mondeca',kind:'uri'})-[:'dbo:numberOfEmployees']->(:Resource {value:'21',kind:'literal',type:'xsd:nonNegativeInteger'}  )`
+
 `(:Resource {value:'dbr:Mondeca',kind:'uri'})-[:'dbo:foundingYear']->(:Resource {value:'1999',kind:'literal',type:'xsd:gYear'}  )`
 
 ## Rule 3 : Predicates of triples are mapped to relationships in Neo4j if the object of the triple is a resource
 `(S,P,O) && !isLiteral(O) => (:Resource  {value:S,kind:uri})-[:P]->(:Resource {value:O,kind:’uri’})`
 
-dbr:Mondeca  dbo:location	dbr:Paris.
+`dbr:Mondeca  dbo:location	dbr:Paris.`
 
 `(:Resource {value:'dbr:Mondeca',kind:'uri'})-[:'dbo:foundingYear']->(:Resource {value:'1999',kind:'literal',type:'xsd:gYear'}  )`
+
 `(:Resource {value:`dbr:Mondeca`,kind:`uri`})-[:`dbo:location`]->(:Resource {value:`dbr:Paris`,kind:`uri`})`
+
 `(:Resource {value:'dbr:Mondeca',kind:'uri'})-[:'dbo:numberOfEmployees']->(:Resource {value:'15',kind:'literal',type:'xsd:nonNegativeInteger'}  )`
 
 `ex:Person rdf:type owl:Class .`
